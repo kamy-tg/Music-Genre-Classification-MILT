@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "Music Signal Genre Classification and Feature Enhancement Using Multiple Instance Learning Transformer"
+authors:
+  - family-names: Taghizadeh
+    given-names: Kamyar
+  - family-names: Ebrahimnezhad
+    given-names: Hossein
+  - family-names: Sedaaghi
+    given-names: Mohammad Hossein
+version: 1.0.0
+date-released: "2026-11-22"
+license: MIT
+repository-code: "https://github.com/kamy-tg/Music-Genre-Classification-MILT"
+abstract: "Reference implementation of MILT, a Multiple Instance Learning Transformer for music genre classification. Each 30-second recording is a bag of ten 3-second log-Mel segments processed by a shared Vision Transformer encoder with calibrated attention pooling, a dual prediction path, and a bag-consistency (self-distillation) loss."
+keywords:
+  - music genre classification
+  - multiple-instance learning
+  - vision transformer
+  - attention pooling
+  - music information retrieval
