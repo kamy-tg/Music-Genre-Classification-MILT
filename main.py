@@ -150,7 +150,7 @@ def cmd_predict(args) -> None:
     print(f"audio: {args.audio}  ({int(m.sum())}/{m.numel()} real segments)")
     print("fused bag prediction (⊕):")
     for i in top:
-        print(f"  {names[int(i)]:>12}  {float(fused[i]) / 2.0:.4f}")
+    print(f"  {names[int(i)]:>12}  {float(fused[i]):.4f}")
     valid = seg[m[0]]
     vote = int(torch.bincount(valid.argmax(-1), minlength=cfg.num_classes).argmax())
     print(f"majority vote over segments: {names[vote]}")
