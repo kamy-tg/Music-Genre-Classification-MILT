@@ -139,5 +139,8 @@ class MILTModel(nn.Module):
                 "logits_seg": logits_seg, "attn": a, "mask": mask}
 @staticmethod
 def fuse(logits_bag_mil: torch.Tensor, logits_bag_mlp: torch.Tensor):
-    """Fig. 2 (⊕): point-wise sum of the two bag-level predictions."""
-    return torch.softmax(logits_bag_mil, dim=-1) + torch.softmax(logits_bag_mlp, dim=-1)
+    """Fig. 2 (⊕): average of the two bag-level probability distributions."""
+    return 0.5 * (
+        torch.softmax(logits_bag_mil, dim=-1)
+        + torch.softmax(logits_bag_mlp, dim=-1)
+    )
