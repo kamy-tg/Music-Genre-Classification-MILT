@@ -35,7 +35,7 @@ def test_forward_shapes_and_attention():
     sums = out["attn"].sum(dim=1)
     assert torch.allclose(sums, torch.ones(b), atol=1e-4)   # Eq. (10): Σ a_i = 1
     fused = model.fuse(out["logits_bag_mil"], out["logits_bag_mlp"])
-    assert torch.allclose(fused.sum(-1), torch.full((b,), 2.0), atol=1e-4)
+    assert torch.allclose(fused.sum(-1), torch.ones(b), atol=1e-4)
     print("forward shapes + attention normalisation: OK")
 
 
